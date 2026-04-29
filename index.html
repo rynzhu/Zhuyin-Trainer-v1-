@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhuyin Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="appRoot" class="app">
+    <section class="card input-card">
+      <div id="inputModeLabel" class="label">Type Zhuyin (using EN keys)</div>
+      <div class="target-inline">
+        <div id="targetTitle" class="label">Target Character / Word</div>
+        <div class="chars">
+          <div class="char-stack">
+            <span class="label small">Traditional</span>
+            <span id="tradChar" class="char"></span>
+          </div>
+          <div class="char-stack">
+            <span class="label small">Simplified</span>
+            <span id="simpChar" class="char muted"></span>
+          </div>
+        </div>
+        <div class="hint-row">
+          <span id="pinyinLabel" class="label small">Pinyin</span>
+          <span id="pinyinHint"></span>
+        </div>
+      </div>
+      <div class="mode-switch" role="radiogroup" aria-label="Prompt mode">
+        <label class="mode-pill">
+          <input type="radio" name="promptMode" value="char" checked />
+          Character
+        </label>
+        <label class="mode-pill">
+          <input type="radio" name="promptMode" value="pinyin" />
+          Pinyin
+        </label>
+        <label class="mode-pill">
+          <input type="radio" name="promptMode" value="zhuyinToPinyin" />
+          Zhuyin->Pinyin
+        </label>
+        <label class="mode-pill">
+          <input type="radio" name="promptMode" value="zhuyinToKeys" />
+          Zhuyin Type
+        </label>
+      </div>
+      <div id="keyScopeSwitch" class="mode-switch hidden-by-mode" role="radiogroup" aria-label="Prompt scope">
+        <label class="mode-pill">
+          <input type="radio" name="keyScope" value="single" checked />
+          Single
+        </label>
+        <label class="mode-pill">
+          <input type="radio" name="keyScope" value="word" />
+          Word/Phrase
+        </label>
+      </div>
+      <div class="mode-switch" role="radiogroup" aria-label="Practice mode">
+        <label class="mode-pill">
+          <input type="radio" name="mode" value="training" checked />
+          Training
+        </label>
+        <label class="mode-pill">
+          <input type="radio" name="mode" value="test" />
+          Test
+        </label>
+      </div>
+      <div class="type-legend">
+        <span class="zhuyin-symbol z-initial">Initial</span>
+        <span class="zhuyin-symbol z-middle">Middle</span>
+        <span class="zhuyin-symbol z-terminal">Terminal</span>
+        <span class="zhuyin-symbol z-tone">Tone</span>
+      </div>
+      <div id="typedZhuyin" class="typed">&nbsp;</div>
+      <div class="key-preview key-preview-under">
+        <span class="label small">Key Strokes</span>
+        <span id="typedKeys">&nbsp;</span>
+      </div>
+      <div id="expectedRow" class="expectation expectation-hidden">
+        <span class="label small">Expected</span>
+        <span id="expectedZhuyin"></span>
+      </div>
+      <div id="feedback" class="feedback"></div>
+      <div id="tip" class="tip">&nbsp;</div>
+      <div class="actions">
+        <button id="nextBtn" type="button">Next (Enter)</button>
+        <button id="clearBtn" type="button">Clear (Esc)</button>
+        <label class="tone-toggle">
+          <input type="checkbox" id="toneMode" checked />
+          <span id="toneToggleText">Require tone marks</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card stats-card">
+      <div class="stat"><span>Correct</span><strong id="correctCount">0</strong></div>
+      <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
+      <div class="stat stat-accuracy">
+        <span>Accuracy</span>
+        <div class="accuracy-wrap">
+          <span id="accuracyPie" class="accuracy-pie" aria-hidden="true"></span>
+          <strong id="accuracy">0%</strong>
+        </div>
+      </div>
+      <div class="stat stat-streak">
+        <span>Streak</span>
+        <div class="streak-wrap">
+          <strong id="streakCount">0</strong>
+          <span id="streakFlame" class="streak-flame" aria-hidden="true">&#128293;</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card map-card">
+      <label class="keyboard-toggle">
+        <input type="checkbox" id="pinyinHintToggle" />
+        Show pinyin hints on keyboard
+      </label>
+      <div id="keymapGraphic" class="keymap-graphic"></div>
+    </section>
+  </main>
+  <div id="hanziOverlay" class="hanzi-overlay" aria-live="polite" aria-atomic="true">
+    <div class="hanzi-overlay-card">
+      <span class="label small">Traditional</span>
+      <span id="overlayTrad" class="overlay-char overlay-trad"></span>
+      <span class="label small">Simplified</span>
+      <span id="overlaySimp" class="overlay-char overlay-simp"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
